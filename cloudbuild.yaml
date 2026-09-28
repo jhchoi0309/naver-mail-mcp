@@ -1,0 +1,21 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}:$COMMIT_SHA", "."]
+  - name: gcr.io/cloud-builders/docker
+    args: ["push", "${_IMAGE}:$COMMIT_SHA"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - naver-mail-mcp
+      - "--image=${_IMAGE}:$COMMIT_SHA"
+      - "--region=${_REGION}"
+      - --quiet
+images:
+  - "${_IMAGE}:$COMMIT_SHA"
+substitutions:
+  _REGION: asia-northeast3
+  _IMAGE: asia-northeast3-docker.pkg.dev/$PROJECT_ID/naver-mail-mcp/app
+options:
+  logging: CLOUD_LOGGING_ONLY
