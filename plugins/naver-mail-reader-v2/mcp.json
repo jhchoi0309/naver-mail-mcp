@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "naver-mail-v2": {
+      "type": "streamable-http",
+      "url": "https://mcp.example.invalid/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "baseScopes": [
+              "naver-mail.read",
+              "offline_access"
+            ],
+            "resource": "https://mcp.example.invalid/mcp"
+          }
+        }
+      }
+    }
+  }
+}
